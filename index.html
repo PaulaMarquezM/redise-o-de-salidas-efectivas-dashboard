@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Dashboard de Emergencias — Clínica San José" />
+    <title>Centro de mando | Clínica San José</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">✚</span><span>CLÍNICA<br /><strong>SAN JOSÉ</strong></span></div>
+        <div class="title"><span class="eyebrow">SALA DE EMERGENCIAS · OPERACIÓN EN VIVO</span><h1>Centro de mando</h1></div>
+        <div class="clock"><span class="live-dot"></span><span>ACTUALIZADO</span><strong id="time">03:45</strong><small>15 JUL 2026</small></div>
+      </header>
+
+      <section class="critical-banner" aria-label="Alertas críticas">
+        <div class="alert-icon">!</div>
+        <div><strong>3 pacientes requieren decisión inmediata</strong><span>  ·  UCI: 1 cama disponible  ·  Área de críticos: sin disponibilidad</span></div>
+        <button id="showCritical" type="button">Ver prioridad clínica <span>→</span></button>
+      </section>
+
+      <section class="overview" aria-label="Indicadores de la sala">
+        <article class="metric accent-red"><div class="metric-label">Pacientes en sala</div><div class="metric-value">12</div><p><span class="status-dot red"></span> Capacidad de observación al 100%</p></article>
+        <article class="metric accent-orange"><div class="metric-label">Alta prioridad</div><div class="metric-value">6 <small>pacientes</small></div><p><span class="status-dot orange"></span> 3 críticos · 3 graves</p></article>
+        <article class="metric accent-green"><div class="metric-label">Altas posibles</div><div class="metric-value">3 <small>pacientes</small></div><p><span class="status-dot green"></span> Leves o con alta en espera</p></article>
+        <article class="metric accent-blue"><div class="metric-label">Tiempo medio</div><div class="metric-value">1<small>h</small> 47<small>m</small></div><p><span class="status-dot blue"></span> Desde el ingreso a la sala</p></article>
+      </section>
+
+      <section class="command-grid">
+        <article class="panel priority-panel">
+          <div class="panel-heading"><div><span class="eyebrow">ATENCIÓN INMEDIATA</span><h2>Prioridad clínica</h2></div><span class="pill red-pill">3 CRÍTICOS</span></div>
+          <div class="priority-list" id="priorityList"></div>
+        </article>
+        <aside class="resources" aria-label="Disponibilidad de recursos">
+          <div class="panel-heading"><div><span class="eyebrow">CAPACIDAD Y EQUIPO</span><h2>Recursos</h2></div></div>
+          <div class="resource"><div><span>Observación</span><strong>0 <small>/ 10 camas</small></strong></div><div class="track"><i class="full"></i></div><em>Sin disponibilidad</em></div>
+          <div class="resource"><div><span>Críticos</span><strong>0 <small>/ 3 camas</small></strong></div><div class="track"><i class="full"></i></div><em>Sin disponibilidad</em></div>
+          <div class="resource"><div><span>UCI general</span><strong>1 <small>/ 8 camas</small></strong></div><div class="track"><i class="uci"></i></div><em class="ok">1 cama disponible</em></div>
+          <div class="staff"><span class="eyebrow">GUARDIA ACTUAL</span><div><span class="avatar busy">DC</span><p><strong>Dr. Cevallos</strong><small>Ocupado</small></p></div><div><span class="avatar busy">DO</span><p><strong>Dra. Ortiz</strong><small>Ocupada</small></p></div><div><span class="avatar ready">DM</span><p><strong>Dr. Macías</strong><small>Disponible</small></p></div></div>
+        </aside>
+      </section>
+
+      <section class="patients panel">
+        <div class="patients-header"><div><span class="eyebrow">FLUJO DE PACIENTES</span><h2>Estado de la sala <span id="patientCount">12 pacientes</span></h2></div><div class="controls"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Buscar paciente" /></label><div class="filter-group" aria-label="Filtrar por prioridad"><button class="filter active" data-filter="todos">Todos</button><button class="filter" data-filter="CRITICO">Críticos</button><button class="filter" data-filter="GRAVE">Graves</button><button class="filter" data-filter="alta">Alta posible</button></div></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Paciente</th><th>Prioridad</th><th>Signos vitales</th><th>Tiempo en sala</th><th>Situación actual</th><th aria-label="Acción"></th></tr></thead><tbody id="patientRows"></tbody></table></div>
+      </section>
+      <footer><span>Datos de demostración académica · No usar para atención clínica real.</span><span>CLÍNICA SAN JOSÉ / ED-01</span></footer>
+    </main>
+    <dialog id="patientDialog"><button class="close" aria-label="Cerrar">×</button><div id="dialogContent"></div></dialog>
+    <script src="script.js"></script>
+  </body>
+</html>
